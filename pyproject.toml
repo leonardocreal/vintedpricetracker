@@ -1,0 +1,25 @@
+[project]
+name = "vinted-price-tracker"
+version = "0.1.0"
+description = "Track average sold prices for Vinted search queries with scraping and CSV fallback."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "beautifulsoup4>=4.12.3",
+  "matplotlib>=3.8.0",
+  "pandas>=2.2.0",
+  "playwright>=1.44.0",
+  "streamlit>=1.35.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.2.0",
+]
+
+[project.scripts]
+vinted-price-tracker = "vinted_price_tracker.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
